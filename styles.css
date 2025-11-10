@@ -1,0 +1,199 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: radial-gradient(circle at top left, #ff6f61, #ffb74d, #64b5f6, #81c784);
+  background-size: 600% 600%;
+  animation: gradientShift 10s ease infinite;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.sparkle {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  animation: spark 10s linear infinite;
+}
+
+@keyframes spark {
+  0% {
+    transform: translateY(100vh) scale(0.5);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.container {
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 20px;
+  padding: 30px;
+  width: 95%;
+  max-width: 700px;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+  display: none;
+}
+
+#home {
+  display: block;
+}
+
+h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+  text-shadow: 0 0 5px #fff;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 400;
+  margin: 10px 0 15px;
+}
+
+button {
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  border: none;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s, background 0.3s, opacity 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #00b4d8, #0077b6);
+}
+
+button.used {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.correct {
+  background: #4caf50 !important;
+}
+
+.wrong {
+  background: #f44336 !important;
+}
+
+#lifelines {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+#lifelines button {
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 13px;
+}
+
+.hide {
+  display: none;
+}
+
+#logo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+  border: 4px solid #fff;
+}
+
+.pollbar {
+  height: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  margin: 4px 0;
+  overflow: hidden;
+}
+
+.pollfill {
+  height: 100%;
+  background: #0078ff;
+  border-radius: 8px 0 0 8px;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+
+#popup {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.8);
+  padding: 20px 40px;
+  border-radius: 15px;
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+  display: none;
+  z-index: 1000;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+#popup.correct {
+  background: #2e7d32;
+}
+
+#popup.wrong {
+  background: #c62828;
+}
+
+#leaderboard {
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+#leaderboard h3 {
+  text-align: center;
+  margin-bottom: 10px;
+  text-shadow: 0 0 5px #fff;
+}
+
+#leaderboard li {
+  margin: 5px 0;
+  font-size: 15px;
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scholars Quiz Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <script>
+ 
+  for (let i = 0; i < 15; i++) {
+    const s = document.createElement("div");
+    s.className = "sparkle";
+    s.style.width = s.style.height = Math.random() * 8 + 4 + "px";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.animationDelay = Math.random() * 10 + "s";
+    document.body.appendChild(s);
+  }
+  </script>
+
+  <div id="popup"></div>
+
+
+  <div id="home" class="container">
+    <img id="logo" src="https://i.imgur.com/8Km9tLL.png" alt="Logo" />
+    <h1>🎓 Scholars Quiz Game</h1>
+    <h2>Fun Learning for Bright Minds!</h2>
+    <div id="leaderboard">
+      <h3>🏆 High Scores</h3>
+      <ol id="scoresList"></ol>
+    </div>
+    <button id="playNow">Start Game</button>
+  </div>
+
+ 
+  <div id="quiz" class="container">
+    <h1>🎯 Scholars Quiz</h1>
+    <div id="question"></div>
+    <div id="options" class="options"></div>
+    <div id="lifelines">
+      <button id="half">Half Chance (50/50)</button>
+      <button id="ally">Bell-an-Ally</button>
+      <button id="spec">Spectators</button>
+    </div>
+    <button id="next" class="hide">Next Question</button>
+  </div>
+
+ 
+  <div id="end" class="container">
+    <h1>🏁 Quiz Completed!</h1>
+    <h2 id="finalScore"></h2>
+    <button id="restart">Play Again</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
